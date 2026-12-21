@@ -20,7 +20,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         $admin = $result->fetch_assoc();
 
-        if ($password === $admin["password"]) {
+        if (password_verify($password, $admin["password"])) {
 
             $_SESSION["admin"] = $admin["username"];
 
