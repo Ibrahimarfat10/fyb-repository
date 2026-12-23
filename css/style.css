@@ -1,3 +1,8 @@
+
+/* =========================
+   GENERAL STYLING
+========================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -10,8 +15,9 @@ body {
     color: #222;
 }
 
-
-/* Navigation */
+/* =========================
+   NAVIGATION
+========================= */
 
 .navbar {
     background: #0b3d2e;
@@ -43,8 +49,9 @@ body {
     text-decoration: underline;
 }
 
-
-/* Hero Section */
+/* =========================
+   HERO SECTION
+========================= */
 
 .hero {
     min-height: 500px;
@@ -77,25 +84,29 @@ body {
     margin-bottom: 30px !important;
 }
 
-
-/* Button */
+/* =========================
+   BUTTONS
+========================= */
 
 .btn {
     display: inline-block;
     background: #0b3d2e;
     color: white;
     padding: 13px 25px;
+    border: none;
     border-radius: 6px;
     text-decoration: none;
     font-weight: bold;
+    cursor: pointer;
 }
 
 .btn:hover {
     background: #06291f;
 }
 
-
-/* Search */
+/* =========================
+   SEARCH SECTION
+========================= */
 
 .search-section {
     text-align: center;
@@ -137,8 +148,9 @@ body {
     cursor: pointer;
 }
 
-
-/* Features */
+/* =========================
+   FEATURES
+========================= */
 
 .features {
     padding: 60px 8%;
@@ -151,41 +163,37 @@ body {
 }
 
 .feature-container {
-    display: flex;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 25px;
+    max-width: 1100px;
+    margin: auto;
 }
 
 .feature-card {
     background: white;
-    padding: 30px;
-    width: 30%;
+    padding: 30px 25px;
+    width: 100%;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    text-align: center;
 }
 
 .feature-card h3 {
     color: #0b3d2e;
-    margin-bottom: 12px;
+    font-size: 24px;
+    margin-bottom: 15px;
 }
 
 .feature-card p {
     color: #666;
-    line-height: 1.6;
+    font-size: 17px;
+    line-height: 1.7;
 }
 
-
-/* Footer */
-
-footer {
-    background: #0b3d2e;
-    color: white;
-    text-align: center;
-    padding: 20px;
-    margin-top: 20px;
-}
-
-/* Projects Page */
+/* =========================
+   PROJECTS PAGE
+========================= */
 
 .projects-section {
     padding: 60px 8%;
@@ -202,7 +210,6 @@ footer {
     color: #666;
     margin-bottom: 30px;
 }
-
 
 /* Project Search */
 
@@ -248,8 +255,6 @@ footer {
     background: #06291f;
 }
 
-/* Filter Buttons */
-
 .filter-buttons {
     display: flex;
     gap: 8px;
@@ -262,7 +267,6 @@ footer {
     margin: 0;
     font-size: 15px;
 }
-
 
 /* Project Cards */
 
@@ -306,42 +310,9 @@ footer {
     background: #06291f;
 }
 
-
-/* Mobile */
-/* Mobile Responsive Design */
-
-@media (max-width: 800px) {
-
-    .navbar {
-        flex-direction: column;
-        gap: 15px;
-        padding: 16px 5%;
-    }
-
-    .logo {
-        font-size: 22px;
-        text-align: center;
-    }
-
-    .nav-links {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px 16px;
-    }
-
-    .nav-links a {
-        font-size: 14px;
-        white-space: nowrap;
-    }
-
-    .project-container {
-        grid-template-columns: 1fr;
-    }
-
-}
-
-/* Project Details */
+/* =========================
+   PROJECT DETAILS
+========================= */
 
 .project-details {
     max-width: 900px;
@@ -388,12 +359,67 @@ footer {
 }
 
 /* =========================
-   ALERT MESSAGE
-   ========================= */
+   STUDENT SUBMISSION FORM
+========================= */
+
+.submission-form {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch;
+    width: 100% !important;
+    max-width: 650px !important;
+    margin: 30px auto !important;
+    gap: 12px !important;
+}
+
+.submission-form label {
+    display: block !important;
+    width: 100%;
+    font-weight: bold;
+    color: #333;
+    margin-top: 8px;
+    font-size: 15px;
+}
+
+.submission-form input,
+.submission-form select,
+.submission-form textarea {
+    display: block !important;
+    width: 100% !important;
+    padding: 13px !important;
+    margin: 0 !important;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    background: white;
+}
+
+.submission-form input:focus,
+.submission-form select:focus,
+.submission-form textarea:focus {
+    outline: none;
+    border-color: #0b3d2e;
+}
+
+.submission-form textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.submission-form button {
+    display: inline-block;
+    width: fit-content;
+    margin-top: 15px;
+    padding: 13px 25px;
+}
+
+/* =========================
+   ALERT MESSAGES
+========================= */
 
 .alert {
     width: 100%;
-    box-sizing: border-box;
     padding: 15px 18px;
     margin: 20px 0;
     border-radius: 8px;
@@ -428,17 +454,9 @@ footer {
     flex-shrink: 0;
 }
 
-.alert.success .alert-icon {
-    background-color: #10b981;
-    color: white;
-}
-
-.alert.error .alert-icon {
-    background-color: #ef4444;
-    color: white;
-}
-
-/* About Page */
+/* =========================
+   ABOUT PAGE
+========================= */
 
 .about-section {
     max-width: 1000px;
@@ -472,64 +490,10 @@ footer {
     color: #555;
     line-height: 1.9;
 }
-/* Admin Login Page */
-
-.login-section {
-    max-width: 450px;
-    margin: 60px auto;
-    padding: 35px;
-    background: white;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-}
-
-.login-section h1 {
-    color: #0b3d2e;
-    margin-bottom: 25px;
-    text-align: center;
-}
-
-.login-section form {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.login-section label {
-    font-weight: bold;
-    color: #333;
-}
-
-.login-section input {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 15px;
-    margin-bottom: 12px;
-}
-
-.login-section button {
-    width: 100%;
-    margin-top: 10px;
-    cursor: pointer;
-}
-
-/* Mobile Login Design */
-
-@media (max-width: 800px) {
-    .login-section {
-        width: 90%;
-        margin: 35px auto;
-        padding: 25px 20px;
-    }
-}
-
-/* Admin Login Page */
 
 /* =========================
-   ADMIN LOGIN PAGE
-   ========================= */
+   ADMIN LOGIN
+========================= */
 
 .login-section {
     width: 90%;
@@ -600,44 +564,82 @@ footer {
     margin-bottom: 15px;
 }
 
-/* MOBILE LOGIN DESIGN */
+/* =========================
+   FOOTER
+========================= */
 
-@media (max-width: 600px) {
+footer {
+    background: #0b3d2e;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 20px;
+}
 
-    .login-section {
-        width: 92%;
-        max-width: none;
-        margin: 30px auto;
-        padding: 25px 20px;
+/* =========================
+   PRINT STYLING
+========================= */
+
+@media print {
+    header,
+    footer,
+    .download-buttons {
+        display: none !important;
     }
 
-    .login-section h1 {
-        font-size: 24px;
-        margin-bottom: 22px;
+    body {
+        background: white;
+        color: black;
     }
 
-    .login-section form {
+    .project-details {
         width: 100%;
-        gap: 8px;
+        margin: 0;
+        padding: 20px;
     }
 
-    .login-section label {
-        font-size: 14px;
-    }
-
-    .login-section input {
-        width: 100%;
-        padding: 13px;
-        font-size: 16px;
-    }
-
-    .login-section button {
-        width: 100%;
-        padding: 14px;
-        font-size: 16px;
+    @page {
+        size: A4;
+        margin: 20mm;
     }
 }
+
+/* =========================
+   TABLET RESPONSIVE DESIGN
+========================= */
+
 @media (max-width: 800px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 16px 5%;
+    }
+
+    .logo {
+        font-size: 22px;
+        text-align: center;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 16px;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    .project-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .feature-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
     .login-section {
         width: 90%;
         margin: 35px auto;
@@ -645,48 +647,18 @@ footer {
     }
 }
 
-/* Repository Features - Responsive Design */
+/* =========================
+   MOBILE RESPONSIVE DESIGN
+========================= */
 
-.feature-container {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 25px;
-    max-width: 1100px;
-    margin: auto;
-}
-
-.feature-card {
-    width: 100%;
-    padding: 30px 25px;
-    text-align: center;
-}
-
-.feature-card h3 {
-    font-size: 24px;
-    margin-bottom: 15px;
-}
-
-.feature-card p {
-    font-size: 17px;
-    line-height: 1.7;
-}
-
-/* Tablet */
-@media (max-width: 800px) {
-    .feature-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-/* Mobile */
 @media (max-width: 600px) {
+
+    .project-container,
     .feature-container {
         grid-template-columns: 1fr;
-        gap: 20px;
     }
 
     .feature-card {
-        width: 100%;
         max-width: 450px;
         margin: auto;
         padding: 25px;
@@ -706,6 +678,126 @@ footer {
 
     .features h2 {
         font-size: 27px;
+    }
+
+    .login-section {
+        width: 92%;
+        max-width: none;
+        margin: 30px auto;
+        padding: 25px 20px;
+    }
+
+    .login-section h1 {
+        font-size: 24px;
+    }
+
+    .login-section input,
+    .login-section button {
+        width: 100%;
+        padding: 14px;
+    }
+
+    .project-details,
+    .about-section {
+        width: 92%;
+        margin: 30px auto;
+        padding: 25px 20px;
+    }
+
+    .project-details h1 {
+        font-size: 25px;
+    }
+
+    .submission-form {
+        width: 100% !important;
+    }
+}
+
+.submission-alert {
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.submission-alert.success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.submission-alert.error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+
+/* =========================
+   ALERT MESSAGES
+========================= */
+
+.alert {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 18px;
+    margin: 20px 0;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    animation: alertFade 0.4s ease-in-out;
+}
+
+.alert.success {
+    background: #d1fae5;
+    color: #065f46;
+    border: 1px solid #10b981;
+}
+
+.alert.error {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #ef4444;
+}
+
+.alert-icon {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.alert.success .alert-icon {
+    background: #10b981;
+    color: white;
+}
+
+.alert.error .alert-icon {
+    background: #ef4444;
+    color: white;
+}
+
+.alert-text {
+    line-height: 1.5;
+}
+
+@keyframes alertFade {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 

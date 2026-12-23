@@ -135,7 +135,7 @@ if (isset($_SESSION["delete_message"])) {
 
         .dashboard-cards {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 25px;
         }
 
@@ -211,6 +211,12 @@ if (isset($_SESSION["delete_message"])) {
         }
 
         /* Mobile responsive */
+        @media (max-width: 1000px) {
+            .dashboard-cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
         @media (max-width: 800px) {
             .admin-layout {
                 flex-direction: column;
@@ -254,8 +260,13 @@ if (isset($_SESSION["delete_message"])) {
         <h2>FYP Repository</h2>
 
         <a href="dashboard.php" class="active">▦ Dashboard</a>
+
         <a href="add-project.php">＋ Add Project</a>
+
         <a href="manage-projects.php">▤ Manage Projects</a>
+
+        <a href="submissions.php">📥 Student Submissions</a>
+
         <a href="../index.php">⌂ View Website</a>
 
         <a href="../logout.php" class="logout">↪ Logout</a>
@@ -281,20 +292,24 @@ if (isset($_SESSION["delete_message"])) {
         <?php endif; ?>
 
         <section class="welcome-box">
+
             <h2>Welcome Back, <?php echo htmlspecialchars($_SESSION["admin"]); ?>!</h2>
 
             <p>
                 Manage the Final Year Projects Repository from your dashboard.
-                You can add new projects, manage existing records, and keep
-                the repository organized.
+                You can add new projects, manage existing records, review
+                student submissions, and keep the repository organized.
             </p>
+
         </section>
 
         <h2 class="section-title">Quick Actions</h2>
 
         <div class="dashboard-cards">
 
+            <!-- Add Project -->
             <div class="dashboard-card">
+
                 <div class="card-icon">＋</div>
 
                 <h3>Add New Project</h3>
@@ -307,9 +322,12 @@ if (isset($_SESSION["delete_message"])) {
                 <a href="add-project.php" class="btn">
                     Add Project →
                 </a>
+
             </div>
 
+            <!-- Manage Projects -->
             <div class="dashboard-card">
+
                 <div class="card-icon">▤</div>
 
                 <h3>Manage Projects</h3>
@@ -322,6 +340,26 @@ if (isset($_SESSION["delete_message"])) {
                 <a href="manage-projects.php" class="btn">
                     Manage Projects →
                 </a>
+
+            </div>
+
+            <!-- Student Submissions -->
+            <div class="dashboard-card">
+
+                <div class="card-icon">📥</div>
+
+                <h3>Student Submissions</h3>
+
+                <p>
+                    Review projects submitted by students.
+                    Approve completed projects or reject submissions
+                    that do not meet the requirements.
+                </p>
+
+                <a href="submissions.php" class="btn">
+                    Review Submissions →
+                </a>
+
             </div>
 
         </div>

@@ -105,9 +105,17 @@ $project = $result->fetch_assoc();
             </div>
 
 
-            <a href="projects.php" class="btn">
-                Back to Projects
-            </a>
+            <div class="download-buttons">
+
+                <a href="projects.php" class="btn">
+                    Back to Projects
+                </a>
+
+                <button type="button" class="btn" onclick="downloadPDF()">
+                   Download Project Details (PDF)
+                </button>
+
+            </div>
 
         </section>
 
@@ -121,6 +129,120 @@ $project = $result->fetch_assoc();
         </p>
 
     </footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script>
+        function downloadPDF() {
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            const project = {
+                title: <?php echo json_encode($project['title']); ?>,
+                student: <?php echo json_encode($project['student_name']); ?>,
+                reg: <?php echo json_encode($project['reg_no']); ?>,
+                department: <?php echo json_encode($project['department']); ?>,
+                supervisor: <?php echo json_encode($project['supervisor']); ?>,
+                year: <?php echo json_encode($project['year']); ?>,
+                abstract: <?php echo json_encode($project['abstract']); ?>,
+                keywords: <?php echo json_encode($project['keywords']); ?>
+            };
+
+            let y = 20;
+
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(16);
+            doc.text("FACULTY OF COMPUTING", 105, y, {
+                align: "center"
+            });
+
+            y += 9;
+
+            doc.setFontSize(12);
+            doc.text("Bayero University Kano", 105, y, {
+                align: "center"
+            });
+
+            y += 12;
+
+            doc.setFontSize(15);
+            doc.text("FINAL YEAR PROJECT DETAILS", 105, y, {
+                align: "center"
+            });
+
+            y += 12;
+
+            doc.setFontSize(11);
+
+            function addField(label, value) {
+                doc.setFont("helvetica", "bold");
+                doc.text(label, 15, y);
+
+                doc.setFont("helvetica", "normal");
+
+                const lines = doc.splitTextToSize(
+                    String(value || "Not provided"), 120
+                );
+
+                doc.text(lines, 65, y);
+
+                y += Math.max(lines.length * 6, 8);
+            }
+
+            addField("Project Title:", project.title);
+            addField("Student Name:", project.student);
+            addField("Registration Number:", project.reg);
+            addField("Department:", project.department);
+            addField("Supervisor:", project.supervisor);
+            addField("Year:", project.year);
+
+            y += 5;
+
+            doc.setFont("helvetica", "bold");
+            doc.text("ABSTRACT", 15, y);
+
+            y += 8;
+
+            doc.setFont("helvetica", "normal");
+
+            const abstractLines = doc.splitTextToSize(
+                project.abstract || "Not provided", 180
+            );
+
+            abstractLines.forEach(line => {
+                if (y > 275) {
+                    doc.addPage();
+                    y = 20;
+                }
+
+                doc.text(line, 15, y);
+                y += 6;
+            });
+
+            y += 7;
+
+            if (y > 270) {
+                doc.addPage();
+                y = 20;
+            }
+
+            doc.setFont("helvetica", "bold");
+            doc.text("KEYWORDS", 15, y);
+
+            y += 8;
+
+            doc.setFont("helvetica", "normal");
+
+            const keywordLines = doc.splitTextToSize(
+                project.keywords || "Not provided", 180
+            );
+
+            doc.text(keywordLines, 15, y);
+
+            doc.save("project-details-" + <?php echo (int)$project['id']; ?> + ".pdf");
+        }
+    </script>
+    
 
 </body>
 </html>

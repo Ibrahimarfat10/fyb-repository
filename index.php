@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FYP Repository | Faculty of Computing BUK</title>
 
-    <link rel="stylesheet" href="css/style.css?v=3">
+    <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 
 <body>
@@ -19,12 +20,12 @@
             <ul class="nav-links">
                 <li><a href="index.php">Home</a></li>
                 <li><a href="projects.php">Projects</a></li>
+                <li><a href="submit_project.php">Submit Project</a></li>
                 <li><a href="about.php">About</a></li>
                 <li><a href="login.php">Admin Login</a></li>
             </ul>
         </nav>
     </header>
-
 
     <main>
 
@@ -49,10 +50,13 @@
                     Browse Projects
                 </a>
 
+                <a href="submit_project.php" class="btn">
+                    Submit Your Project
+                </a>
+
             </div>
 
         </section>
-
 
         <section class="search-section">
 
@@ -77,7 +81,6 @@
             </form>
 
         </section>
-
 
         <section class="features">
 
@@ -113,7 +116,6 @@
         </section>
 
     </main>
-
 
     <footer>
 
